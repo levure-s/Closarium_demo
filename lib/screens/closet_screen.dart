@@ -89,8 +89,8 @@ class ClosetScreen extends StatelessWidget {
 
   Widget _buildBoxTabs(BuildContext context, ClosetProvider closetProvider) {
     return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      height: 75,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: closetProvider.boxes.length,
@@ -104,12 +104,12 @@ class ClosetScreen extends StatelessWidget {
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFF6B46C1) : Colors.white,
+                color: isSelected ? const Color(0xFF4A3F35) : Colors.white,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color:
                       isSelected
-                          ? const Color(0xFF6B46C1)
+                          ? const Color(0xFF4A3F35)
                           : Colors.grey.shade300,
                   width: 1,
                 ),
@@ -123,22 +123,27 @@ class ClosetScreen extends StatelessWidget {
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     box.name,
                     style: TextStyle(
                       color: isSelected ? Colors.white : Colors.black87,
                       fontWeight: FontWeight.w600,
-                      fontSize: 14,
+                      fontSize: 12,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
                   Text(
                     '${box.items.length}/${box.size.maxItems}',
                     style: TextStyle(
                       color: isSelected ? Colors.white70 : Colors.grey.shade600,
-                      fontSize: 12,
+                      fontSize: 10,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
