@@ -86,65 +86,6 @@ class ItemCard extends StatelessWidget {
 
               // キラキラエフェクト
               Positioned.fill(child: CustomPaint(painter: SparklePainter())),
-
-              // アイテム名
-              Positioned(
-                bottom: 4,
-                left: 4,
-                right: 4,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    item.name,
-                    style: const TextStyle(
-                      color: Color(0xFF4A3F35), // 濃い茶色
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: 'sans-serif',
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-
-              // 削除ボタン
-              if (onDelete != null)
-                Positioned(
-                  top: 4,
-                  right: 4,
-                  child: GestureDetector(
-                    onTap: onDelete,
-                    child: Container(
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: Colors.red.withOpacity(0.8),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        color: Colors.white,
-                        size: 12,
-                      ),
-                    ),
-                  ),
-                ),
             ],
           ),
         ),
